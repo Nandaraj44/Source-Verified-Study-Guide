@@ -1,10 +1,11 @@
-# [Project name]
+# Margin — Source-Verified Study Guide
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Margin turns lecture transcripts and notes into source-linked draft flashcards and short-answer quizzes, with human approval required before study.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/study-guide run dev` — frontend (use the managed workflow for injected port and base path)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -22,23 +23,32 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/study-guide` — React app
+- `artifacts/api-server/src/routes/study.ts` — workspace, source, generation and review API
+- `artifacts/api-server/src/lib/study-ai.ts` — source-grounded AI draft generation
+- `lib/api-spec/openapi.yaml` — API source of truth
+- `lib/db/src/schema/study-workspaces.ts` — PostgreSQL persistence
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- This is a personal study tool, not a shared classroom workspace. Anonymous browser sessions keep separate persisted workspaces; no login or cross-device recovery is promised.
+- AI may draft, but must never determine verification status. An exact source quote proves provenance, not factual truth; users still review the answer.
+- Short-answer quizzes use reveal-and-self-check rather than an AI score, to avoid implying unreviewed model judgments are verified.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Paste notes or import plain text, generate key-concept study items, compare each draft to its source, edit/reject/approve, and practice approved items.
+- Initial sample lecture material and drafts are explicitly examples; none are pre-approved.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Keep the user in control: show the source beside output, require approval or edits, and save only verified information into the study set.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- After OpenAPI changes run codegen before using generated hooks.
+- Run database schema push only in development; publishing handles managed production schema.
+- Clearing the browser cookie loses access to its anonymous workspace.
 
 ## Pointers
 

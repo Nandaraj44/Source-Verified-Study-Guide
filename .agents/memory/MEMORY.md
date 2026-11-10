@@ -1,0 +1,1 @@
+- [Human-reviewed learning](human-reviewed-learning.md) — AI drafts must remain distinct from user-verified study material.

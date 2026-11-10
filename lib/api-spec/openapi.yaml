@@ -11,6 +11,65 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /workspace:
+    get:
+      operationId: getWorkspace
+      responses:
+        "200":
+          description: Private browser workspace including example material on first visit
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workspace" }
+  /sources:
+    post:
+      operationId: createSource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SourceInput" }
+      responses:
+        "201":
+          description: Source saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Source" }
+  /sources/{id}:
+    delete:
+      operationId: deleteSource
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Source and associated items deleted }
+  /sources/{id}/generate:
+    post:
+      operationId: generateItems
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Generated source-linked drafts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/StudyItem" }
+  /items/{id}:
+    patch:
+      operationId: updateItem
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ItemUpdate" }
+      responses:
+        "200":
+          description: Edited or reviewed item
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StudyItem" }
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +85,56 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    SourceInput:
+      type: object
+      required: [title, content]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        content: { type: string, minLength: 40, maxLength: 50000 }
+    Source:
+      type: object
+      required: [id, title, content, concepts, createdAt, isExample]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        content: { type: string }
+        concepts: { type: array, items: { type: string } }
+        createdAt: { type: string }
+        isExample: { type: boolean }
+    StudyItem:
+      type: object
+      required: [id, sourceId, kind, concept, question, answer, sourceQuote, status, createdAt]
+      properties:
+        id: { type: string }
+        sourceId: { type: string }
+        kind: { type: string, enum: [flashcard, quiz] }
+        concept: { type: string }
+        question: { type: string }
+        answer: { type: string }
+        sourceQuote: { type: string }
+        status: { type: string, enum: [pending, approved, rejected] }
+        createdAt: { type: string }
+    ItemUpdate:
+      type: object
+      properties:
+        question: { type: string, minLength: 1, maxLength: 2000 }
+        answer: { type: string, minLength: 1, maxLength: 4000 }
+        status: { type: string, enum: [pending, approved, rejected] }
+    Workspace:
+      type: object
+      required: [sources, items, summary]
+      properties:
+        sources: { type: array, items: { $ref: "#/components/schemas/Source" } }
+        items: { type: array, items: { $ref: "#/components/schemas/StudyItem" } }
+        summary: { $ref: "#/components/schemas/StudySummary" }
+    StudySummary:
+      type: object
+      required: [sources, pending, approved, concepts]
+      properties:
+        sources: { type: integer }
+        pending: { type: integer }
+        approved: { type: integer }
+        concepts: { type: integer }
     HealthStatus:
       type: object
       properties:
