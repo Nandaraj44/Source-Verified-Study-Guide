@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cfb0290c-5790-4f35-929b-fabcf29969a0",
+    "position": 1,
+    "filepath": "src/pages/slides/Cover.tsx",
+    "title": "Margin",
+    "description": "Title",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a95937d2-cb3a-43f9-8095-62211c0afaf3",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "From notes to study material",
+    "description": "Problem",
+    "speakerNotes": ""
+  },
+  {
+    "id": "cfff3a79-42d6-4db5-9f2c-e6b7acbba40a",
+    "position": 3,
+    "filepath": "src/pages/slides/Workflow.tsx",
+    "title": "One workflow",
+    "description": "Four steps",
+    "speakerNotes": ""
+  },
+  {
+    "id": "3848175f-0d02-44d7-930c-348ac8c7037d",
+    "position": 4,
+    "filepath": "src/pages/slides/Evidence.tsx",
+    "title": "Read it beside the source",
+    "description": "Draft vs source",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c8cb83e9-efee-4dab-85b1-78d8f83ff69d",
+    "position": 5,
+    "filepath": "src/pages/slides/Control.tsx",
+    "title": "User controls verification",
+    "description": "Approve/edit/reject",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c953882e-7cf0-40b3-90a6-d0f1ef9e2346",
+    "position": 6,
+    "filepath": "src/pages/slides/Practice.tsx",
+    "title": "Practice what you checked",
+    "description": "Study mode",
+    "speakerNotes": ""
+  },
+  {
+    "id": "d6bef312-2183-4cd7-b5e7-6f2f0bb57dfc",
+    "position": 7,
+    "filepath": "src/pages/slides/Build.tsx",
+    "title": "Built as a study companion",
+    "description": "Tech stack",
+    "speakerNotes": ""
+  },
+  {
+    "id": "ff32de12-6eb9-463c-b252-37db43ccf68e",
+    "position": 8,
+    "filepath": "src/pages/slides/Pattern.tsx",
+    "title": "Human-in-the-loop pattern",
+    "description": "Close",
+    "speakerNotes": ""
+  }
+]

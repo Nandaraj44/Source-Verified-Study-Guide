@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/margin-deck/"
+title = "Margin — Project Overview"
+description = "Eight-slide overview of Margin, its source-linked AI study workflow, and human approval safeguards."
+version = "1.0.0"
+id = "artifacts/margin-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/margin-deck/" ]
+localPort = 22301
+
+[services.development]
+run = "pnpm --filter @workspace/margin-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/margin-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/margin-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22301"
+BASE_PATH = "/margin-deck/"
